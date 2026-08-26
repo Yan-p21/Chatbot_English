@@ -1,3 +1,5 @@
+import random
+
 def create_word():
     word = input("What is the word? ")
     translation = input("what is the meaning in french? ")
@@ -24,3 +26,21 @@ def filter_by_level(vocabulary, level):
             filtered_words.append(word)
 
     return filtered_words
+
+
+def get_available_words(vocabulary, user):
+    available_words = []
+
+    for entry in vocabulary:
+        if entry["word"] not in user["learned_words"]:
+            available_words.append(word)
+
+    return available_words
+                
+
+
+def select_word(words):
+    if not words:
+        return None
+
+    return random.choice(words)

@@ -6,10 +6,18 @@ def main():
 
    a1_words = word.filter_by_level(vocabulary, "A1")
 
-   print("=== A1 WORDS ===")
+   selected_word = word.select_word(a1_words)
 
-   for item in a1_words:
-    print(item["word"])
+   print("=== WORD TO LEARN ===")
+
+   if selected_word:
+    print("Word:", selected_word["word"])
+    print("Translation:", selected_word["translation"])
+    print("Example:", selected_word["example"])
+   else:
+    print("No word avalaible for this level.")
+
+
 
 
 if __name__ == "__main__":
