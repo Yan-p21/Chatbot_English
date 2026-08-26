@@ -1,0 +1,23 @@
+[
+    {
+        "word": "hello",
+        "translation": "salut",
+        "level": "A1",
+        "category": "greeting",
+        "example": "Hello, my name is Alex."
+    },
+    {
+        "word": "goodbye",
+        "translation": "au revoir",
+        "level": "A1",
+        "category": "greeting",
+        "example": "Goodbye, see you tomorrow."
+    },
+    {
+        "word": "mother",
+        "translation": "mère",
+        "level": "A1",
+        "category": "family",
+        "example": "here is my mother."
+    }
+]
