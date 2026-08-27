@@ -30,24 +30,24 @@ def main():
     if selected_word:
        print("Word:", selected_word["word"])
        print("Example:", selected_word["example"])
-    else:
-       print("No word avalaible for this level.")
 
-    
-    while True:        
-        result = exercise.translate_word(selected_word)
+       while True:        
+            result = exercise.translate_word(selected_word)
 
-        if result:
-            print(f"\nCorrect {current_user["name"]}!")
-            print("Word added to learned words.")
-            print("+10 points")
+            if result:
+                print(f"\nCorrect {current_user["name"]}!")
+                print("Word added to learned words.")
+                print("+10 points")
 
-            current_user["learned_words"].append(selected_word["word"])
-            current_user["score"] += 10
+                current_user["learned_words"].append(selected_word["word"])
+                current_user["score"] += 10
             
-            break
-        else:
-            print("\nWrong answer, try again.")
+                break
+            else:
+                print("\nWrong answer, try again.") 
+
+    else:
+       print("No word avalaible for your level.")
 
     
 
