@@ -33,7 +33,7 @@ def get_available_words(vocabulary, user):
 
     for entry in vocabulary:
         if entry["word"] not in user["learned_words"]:
-            available_words.append(word)
+            available_words.append(entry)
 
     return available_words
                 
