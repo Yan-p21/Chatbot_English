@@ -3,57 +3,76 @@ import storage
 import word
 import word_storage
 import exercise
+import tutor
 
-def main():
+from dotenv import load_dotenv
 
-    print("\n=== ENGLISH TUTOR ===\n")
 
-    current_user = storage.load_user()
- 
-    if current_user is None:
-        current_user = user.create_user()
-    
-    print(f"\nHello {current_user['name']}!\n")
-
+# Vocabulary mode: ask the French translation of one word
+def vocabulary_mode(current_user):
     vocabulary = word_storage.load_vocabulary()
 
-    user_level = current_user["level"]
-
-    level_words = word.filter_by_level(vocabulary, user_level)
-
+    # Keep only words of the user's level that are not learned yet
+    level_words = word.filter_by_level(vocabulary, current_user["level"])
     available_words = word.get_available_words(level_words, current_user)
-
     selected_word = word.select_word(available_words)
 
     print("=== WORD TO LEARN ===")
 
-    if selected_word:
-       print("Word:", selected_word["word"])
-       print("Example:", selected_word["example"])
+    if not selected_word:
+        print("No word available for your level.")
+        return
 
-       while True:        
-            result = exercise.translate_word(selected_word)
+    print("Word:", selected_word["word"])
+    print("Example:", selected_word["example"])
 
-            if result:
-                print(f"\nCorrect {current_user["name"]}!")
-                print("Word added to learned words.")
-                print("+10 points")
+    result = exercise.translate_word(selected_word)
 
-                current_user["learned_words"].append(selected_word["word"])
-                current_user["score"] += 10
-            
-                break
-            else:
-                print("\nWrong answer, try again.") 
+    if result["correct"]:
+        print(f"\nCorrect {current_user['name']}!")
+        print("Word added to learned words.")
+        print("+10 points")
 
+        # Save progress in the user profile
+        current_user["learned_words"].append(selected_word["word"])
+        current_user["score"] += 10
     else:
-       print("No word avalaible for your level.")
+        print("\nWrong answer.")
+        print("Correct answer:", selected_word["translation"])
 
-    
 
-    
+# Ask which mode to use, until the choice is valid
+def show_menu():
+    valid_modes = ["1", "2", "q", "quit"]
+
+    while True:
+        mode = input("What do you want to practice? ('1' for vocabulary, '2' for conversation and 'q' or 'quit' to quit)\n").strip()
+        if mode.lower() in valid_modes:
+            return mode.lower() 
+        print("Invalid mode, try again.")
+
+
+def main():
+    load_dotenv()  # load OPENAI_API_KEY from .env
+
+    print("\n=== ENGLISH ASSISTANT ===\n")
+
+    # Load the existing profile, or create a new one
+    current_user = storage.load_user()
+    if current_user is None:
+        current_user = user.create_user()
+
+    print(f"\nHello {current_user['name']}!\n")
+
+    choice = show_menu()
+    if choice == "1":
+        vocabulary_mode(current_user)
+    elif choice == "2":
+        tutor.start_conversation(current_user)
+    else:
+        print("Goodbye!") 
+
     storage.save_user(current_user)
-
 
 
 if __name__ == "__main__":

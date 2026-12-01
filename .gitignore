@@ -2,3 +2,5 @@
 __pycache__/
 user.json
 .env
+deleted/
+Doku.md

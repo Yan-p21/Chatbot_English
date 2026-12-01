@@ -6,7 +6,7 @@ load_dotenv()
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-5.6",
+    model="gpt-6-luna",
     input="Say hello to an English student named Alex."
 )
 
