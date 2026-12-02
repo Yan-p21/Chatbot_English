@@ -17,7 +17,7 @@ def vocabulary_mode(current_user):
     available_words = word.get_available_words(level_words, current_user)
     selected_word = word.select_word(available_words)
 
-    print("=== WORD TO LEARN ===")
+    print("\n=== WORD TO LEARN ===")
 
     if not selected_word:
         print("No word available for your level.")
@@ -46,7 +46,7 @@ def show_menu():
     valid_modes = ["1", "2", "q", "quit"]
 
     while True:
-        mode = input("What do you want to practice? ('1' for vocabulary, '2' for conversation and 'q' or 'quit' to quit)\n").strip()
+        mode = input("\nWhat do you want to practice? ('1' for vocabulary, '2' for conversation and 'q' or 'quit' to quit the program)\n").strip()
         if mode.lower() in valid_modes:
             return mode.lower() 
         print("Invalid mode, try again.")
@@ -61,19 +61,22 @@ def main():
     current_user = storage.load_user()
     if current_user is None:
         current_user = user.create_user()
+        storage.save_user(current_user) # save new user
 
-    print(f"\nHello {current_user['name']}!\n")
+    print(f"\nHello {current_user['name']}!")
 
-    choice = show_menu()
-    if choice == "1":
-        vocabulary_mode(current_user)
-    elif choice == "2":
-        tutor.start_conversation(current_user)
-    else:
-        print("Goodbye!")
+   # Main loop: back to the menu after each mode
+    while True:
+        choice = show_menu()
+        if choice == "1":
+            vocabulary_mode(current_user)
+        elif choice == "2":
+            tutor.start_conversation(current_user)
+        else:
+            print("Goodbye!")
+            break
 
-    storage.save_user(current_user)
-
+        storage.save_user(current_user)
 
 if __name__ == "__main__":
     main()

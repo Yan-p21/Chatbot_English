@@ -13,7 +13,8 @@ Rules:
 - Always answer ONLY in English, even if the student writes in another language.
 - Adapt your vocabulary and sentence length to the {user["level"]} level.
 - If the student makes a mistake, correct it briefly (one short sentence).
-- Then continue the conversation by asking exactly ONE question.
+- Talk like a real friend, not an interviewer: react to what the student says, share your own opinions or small stories, and ask a question only when it feels natural (not in every message, at most one).
+- If the student's answer is very short or the conversation slows down, keep it alive with a comment, a new idea or a question.
 - Keep every answer short: 2 to 4 sentences maximum.
 - Be encouraging, never judgmental.
 - If there is no mistake, do not mention corrections."""
@@ -47,7 +48,10 @@ def start_conversation(user):
 
     history = history_storage.load_history()  # previous conversations ([] if none)
 
-    print("\n=== CONVERSATION ===  (type 'q' or 'quit' to quit)\n")
+    print("\n=====================")
+    print("=== CONVERSATION ===  (type 'q' or 'quit' to return to the menu)")
+    print("=====================\n")
+
 
     # opening message, assistant speaks first
     if not history:
@@ -66,5 +70,9 @@ def start_conversation(user):
 
         print("")
         send_message(client, instructions, history, message)
+    
+    print("")
+    print("\n======================")
+    print("Back to the menu…")
+    print("======================")
 
-    print("\nSee you next time!")
