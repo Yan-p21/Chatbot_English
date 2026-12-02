@@ -70,7 +70,7 @@ def main():
     elif choice == "2":
         tutor.start_conversation(current_user)
     else:
-        print("Goodbye!") 
+        print("Goodbye!")
 
     storage.save_user(current_user)
 
