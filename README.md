@@ -1,0 +1,90 @@
+# FRIDAY – English Tutor Chatbot
+
+FRIDAY is a console chatbot that helps you practise English.
+
+### Side learning goal
+Learning Python and the basics of chatbots and LLMs.
+
+> Work in progress: this README describes the current state and will grow with the project.
+
+## Features
+
+The app has a menu with three modes:
+
+| Mode | What it does | Needs an OpenAI key? |
+|---|---|---|
+| **1 – Vocabulary** | Shows an English word for your level with an example sentence. You type the French translation and earn points. | No |
+| **2 – Chat conversation** | A written conversation with FRIDAY, an AI tutor that adapts to your level and briefly corrects your mistakes. | Yes |
+| **3 – Voice conversation** | Same as mode 2, but FRIDAY also reads her answers aloud. | Yes |
+
+- FRIDAY **remembers previous conversations**. They are saved locally, and only the last 20 messages are sent to the API to keep costs low.
+- If the API is unavailable (no internet, no credit), FRIDAY shows a message and you go back to the menu.
+- Your profile (name, level, score, learned words) is saved locally and reloaded on the next start.
+
+## Requirements
+
+- **Windows**. The voice uses the built-in Windows voice "Microsoft Zira", and some dependencies only exist on Windows.
+- **Python 3.12**
+- An **OpenAI API key** with credit, for modes 2 and 3. The project uses `gpt-6-luna`, OpenAI's cheapest model.
+
+## Installation
+
+```powershell
+git clone https://github.com/Yan-p21/Chatbot_English.git
+cd Chatbot_English
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Then create a file named `.env` in the project folder with your own key:
+
+```
+OPENAI_API_KEY=sk-...
+```
+
+The `.env` file is ignored by Git. Never commit your key.
+
+## Usage
+
+```powershell
+python main.py
+```
+
+On the first start, the app asks for your name, age and English level (A1 to C2). Then choose a mode from the menu:
+
+```
+What do you want to practice?
+  - 1 : Vocabulary
+  - 2 : Chat Conversation with FRIDAY
+  - 3 : Voice conversation with FRIDAY
+  - q or quit : Quit the program
+```
+
+Type `q` or `quit` inside a mode to go back to the menu.
+
+**Costs:** mode 1 is free. Modes 2 and 3 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. The voice is free and works offline.
+
+## Project structure
+
+```
+main.py             Entry point: profile, main menu
+tutor.py            Conversation with FRIDAY (OpenAI API, history, error handling)
+voice.py            Text-to-speech with a Windows voice (pyttsx3)
+history_storage.py  Save / load the conversation history
+user.py             Create the user profile
+storage.py          Save / load the user profile
+word.py             Choose vocabulary words by level
+word_storage.py     Load / save the vocabulary list
+exercise.py         Translation exercise
+data/vocabulary.json  Vocabulary list (A1 and B1 words)
+```
+
+The files `data/user.json` and `data/history.json` are created automatically on your computer and are not part of the repository.
+
+## Roadmap
+
+- Talk to FRIDAY with your microphone (speech-to-text)
+- Long-term memory: remember your interests and frequent mistakes
+- Role plays (restaurant, job interview, ...)
+- More vocabulary and more flexible answers in the vocabulary mode
