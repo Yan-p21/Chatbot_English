@@ -13,5 +13,5 @@ def load_history():
     try:
         with open(HISTORY_FILE, "r", encoding="utf-8") as file:
             return json.load(file)
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):  # no file, or empty/corrupted file
         return []

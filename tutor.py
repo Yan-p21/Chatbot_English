@@ -1,4 +1,4 @@
-from openai import OpenAI
+from openai import OpenAI, APIError  # APIError: any API failure (no internet, no credit, outage)
 import history_storage
 
 MODEL = "gpt-6-luna"  # cheapest model: $0.10 in / $0.50 out per 1M tokens
@@ -32,13 +32,22 @@ def ask_tutor(client, instructions, history):
     return response.output_text
 
 # One exchange: add the message, get the reply, show it, keep it in history
+# Returns True if FRIDAY answered, False if the API failed
 def send_message(client, instructions, history, text):
     history.append({"role": "user", "content": text})
-    reply = ask_tutor(client, instructions, history)
+
+    try:
+        reply = ask_tutor(client, instructions, history)
+    except APIError:
+        print("FRIDAY is not available right now.")
+        history.pop()  # remove the unanswered message
+        return False
+
     print(f"Assistant: {reply}\n")
     history.append({"role": "assistant", "content": reply})
     
     history_storage.save_history(history) # save history after exchange
+    return True
 
 
 # Conversation loop until the user types 'q' or 'quit'
@@ -55,9 +64,12 @@ def start_conversation(user):
 
     # opening message, assistant speaks first
     if not history:
-        send_message(client, instructions, history, "Hello! Please greet me and ask me a first question.")
+        opening = "Hello! Please greet me and ask me a first question."
     else:
-        send_message(client, instructions, history, "I'm back! Greet me again and continue from what you remember about me.")
+        opening = "I'm back! Greet me again and continue from what you remember about me."
+
+    if not send_message(client, instructions, history, opening):
+        return  # FRIDAY unavailable: back to the menu without starting
 
     while True:
         message = input("You: ").strip()
@@ -69,8 +81,10 @@ def start_conversation(user):
             continue
 
         print("")
-        send_message(client, instructions, history, message)
-    
+
+        if not send_message(client, instructions, history, message):
+            break  # API failed: stop the conversation
+
     print("")
     print("\n======================")
     print("Back to the menu…")
