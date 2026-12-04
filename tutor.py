@@ -1,5 +1,6 @@
 from openai import OpenAI, APIError  # APIError: any API failure (no internet, no credit, outage)
 import history_storage
+import voice
 
 MODEL = "gpt-6-luna"  # cheapest model: $0.10 in / $0.50 out per 1M tokens
 MAX_MESSAGES = 20  # only the last 20 messages are sent to the API (saves credits)
@@ -33,7 +34,7 @@ def ask_tutor(client, instructions, history):
 
 # One exchange: add the message, get the reply, show it, keep it in history
 # Returns True if FRIDAY answered, False if the API failed
-def send_message(client, instructions, history, text):
+def send_message(client, instructions, history, text, use_voice=False):
     history.append({"role": "user", "content": text})
 
     try:
@@ -43,7 +44,12 @@ def send_message(client, instructions, history, text):
         history.pop()  # remove the unanswered message
         return False
 
-    print(f"Assistant: {reply}\n")
+    # Voice mode: FRIDAY reads her answer aloud
+    if use_voice:
+        voice.speak(reply)
+
+    print(f"FRIDAY: {reply}\n")
+
     history.append({"role": "assistant", "content": reply})
     
     history_storage.save_history(history) # save history after exchange
@@ -51,7 +57,7 @@ def send_message(client, instructions, history, text):
 
 
 # Conversation loop until the user types 'q' or 'quit'
-def start_conversation(user):
+def start_conversation(user, use_voice=False):
     client = OpenAI()
     instructions = build_instructions(user)
 
@@ -68,11 +74,11 @@ def start_conversation(user):
     else:
         opening = "I'm back! Greet me again and continue from what you remember about me."
 
-    if not send_message(client, instructions, history, opening):
+    if not send_message(client, instructions, history, opening, use_voice=use_voice):
         return  # FRIDAY unavailable: back to the menu without starting
 
     while True:
-        message = input("You: ").strip()
+        message = input("YOU: ").strip()
 
         if message.lower() in ("q", "quit"):
             break
@@ -82,7 +88,7 @@ def start_conversation(user):
 
         print("")
 
-        if not send_message(client, instructions, history, message):
+        if not send_message(client, instructions, history, message, use_voice=use_voice):
             break  # API failed: stop the conversation
 
     print("")

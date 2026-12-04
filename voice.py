@@ -19,6 +19,6 @@ def speak(text):
     engine.say(text)  # queue the text
     engine.runAndWait()  # speak and wait until finished
 
-# Quick test: python voice.py  (no API, no credits)
-if __name__ == "__main__":
-    speak("Hello Yan! I am FRIDAY, your English tutor. What are you doing today?")
+# # Quick test: python voice.py  (no API, no credits)
+# if __name__ == "__main__":
+#     speak("Hello Yan! I am FRIDAY, your English tutor. What are you doing today?")
