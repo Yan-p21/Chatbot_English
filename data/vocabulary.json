@@ -19,5 +19,75 @@
         "level": "A1",
         "category": "family",
         "example": "here is my mother."
+    },
+    {
+        "word": "improve",
+        "translation": "améliorer",
+        "level": "B1",
+        "category": "verb",
+        "example": "I want to improve my English every day."
+    },
+    {
+        "word": "suggest",
+        "translation": "suggérer",
+        "level": "B1",
+        "category": "verb",
+        "example": "Can you suggest a good movie to watch?"
+    },
+    {
+        "word": "advice",
+        "translation": "conseil",
+        "level": "B1",
+        "category": "communication",
+        "example": "My teacher gave me some good advice."
+    },
+    {
+        "word": "knowledge",
+        "translation": "connaissance",
+        "level": "B1",
+        "category": "education",
+        "example": "Reading books is a great way to gain knowledge."
+    },
+    {
+        "word": "behaviour",
+        "translation": "comportement",
+        "level": "B1",
+        "category": "people",
+        "example": "His behaviour in class was very polite."
+    },
+    {
+        "word": "neighbour",
+        "translation": "voisin",
+        "level": "B1",
+        "category": "people",
+        "example": "My neighbour helped me carry my boxes."
+    },
+    {
+        "word": "employee",
+        "translation": "employé",
+        "level": "B1",
+        "category": "work",
+        "example": "The company has more than fifty employees."
+    },
+    {
+        "word": "environment",
+        "translation": "environnement",
+        "level": "B1",
+        "category": "nature",
+        "example": "We should protect the environment."
+    },
+    {
+        "word": "reliable",
+        "translation": "fiable",
+        "level": "B1",
+        "category": "adjective",
+        "example": "This car is old but very reliable."
+    },
+    {
+        "word": "although",
+        "translation": "bien que",
+        "level": "B1",
+        "category": "connector",
+        "example": "Although it was raining, we went for a walk."
     }
 ]

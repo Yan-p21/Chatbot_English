@@ -46,7 +46,13 @@ def show_menu():
     valid_modes = ["1", "2", "q", "quit"]
 
     while True:
-        mode = input("\nWhat do you want to practice? ('1' for vocabulary, '2' for conversation and 'q' or 'quit' to quit the program)\n").strip()
+        print("""
+What do you want to practice?
+  - 1 : Vocabulary
+  - 2 : Conversation
+  - q or quit : Quit the program
+""")
+        mode = input("> ").strip()
         if mode.lower() in valid_modes:
             return mode.lower() 
         print("Invalid mode, try again.")

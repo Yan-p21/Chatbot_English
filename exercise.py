@@ -1,7 +1,8 @@
 def translate_word(word):
-    answer = input(f'\nWhat does "{word["word"]}" mean in French? ')
+    print(f'\nWhat does "{word["word"]}" mean in French?')
+    answer = input("> ").strip()
 
-    correct = answer.strip().lower() == word["translation"].strip().lower()
+    correct = answer.lower() == word["translation"].strip().lower()
 
     return {
         "correct": correct,
