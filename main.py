@@ -47,8 +47,8 @@ def vocabulary_mode(current_user):
             current_user["score"] += 10
         else:
             print("\nWrong answer.")
-            print("Correct answer:", selected_word["translation\n"])
-
+            print("Correct answer:", selected_word["translation"])
+            print("")
 
 # Ask which mode to use, until the choice is valid
 def show_menu():
