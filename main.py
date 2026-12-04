@@ -12,33 +12,42 @@ from dotenv import load_dotenv
 def vocabulary_mode(current_user):
     vocabulary = word_storage.load_vocabulary()
 
-    # Keep only words of the user's level that are not learned yet
-    level_words = word.filter_by_level(vocabulary, current_user["level"])
-    available_words = word.get_available_words(level_words, current_user)
-    selected_word = word.select_word(available_words)
+    print("\n=====================")
+    print("=== WORD TO LEARN ===  (type 'q' or 'quit' to return to the menu)")
+    print("=====================\n")
 
-    print("\n=== WORD TO LEARN ===")
+    while True:
+        # Keep only words of the user's level that are not learned yet
+        level_words = word.filter_by_level(vocabulary, current_user["level"])
+        available_words = word.get_available_words(level_words, current_user)
+        selected_word = word.select_word(available_words)
 
-    if not selected_word:
-        print("No word available for your level.")
-        return
+        if not selected_word:
+            print("No word available for your level.")
+            break
 
-    print("Word:", selected_word["word"])
-    print("Example:", selected_word["example"])
+        print("Word:", selected_word["word"])
+        print("Example:", selected_word["example"])
+        
+        result = exercise.translate_word(selected_word)
+        if not result:
+            print("")
+            print("\n===================")
+            print("Back to the menu…")
+            print("===================")
+            break
 
-    result = exercise.translate_word(selected_word)
+        if result["correct"]:
+            print(f"\nCorrect {current_user['name']}!")
+            print("Word added to learned words.")
+            print("+10 points\n")
 
-    if result["correct"]:
-        print(f"\nCorrect {current_user['name']}!")
-        print("Word added to learned words.")
-        print("+10 points")
-
-        # Save progress in the user profile
-        current_user["learned_words"].append(selected_word["word"])
-        current_user["score"] += 10
-    else:
-        print("\nWrong answer.")
-        print("Correct answer:", selected_word["translation"])
+            # Save progress in the user profile
+            current_user["learned_words"].append(selected_word["word"])
+            current_user["score"] += 10
+        else:
+            print("\nWrong answer.")
+            print("Correct answer:", selected_word["translation\n"])
 
 
 # Ask which mode to use, until the choice is valid

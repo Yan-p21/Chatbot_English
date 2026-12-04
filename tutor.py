@@ -86,7 +86,7 @@ def start_conversation(user):
             break  # API failed: stop the conversation
 
     print("")
-    print("\n======================")
+    print("\n===================")
     print("Back to the menu…")
-    print("======================")
+    print("===================")
 
