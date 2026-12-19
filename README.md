@@ -88,3 +88,4 @@ The files `data/user.json` and `data/history.json` are created automatically on 
 - Long-term memory: remember your interests and frequent mistakes
 - Role plays (restaurant, job interview, ...)
 - More vocabulary and more flexible answers in the vocabulary mode
+- Graphical user interface (web frontend)
