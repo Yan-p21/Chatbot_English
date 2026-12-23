@@ -1,6 +1,7 @@
 from openai import OpenAI, APIError  # APIError: any API failure (no internet, no credit, outage)
 import history_storage
 import voice
+import microphone
 
 MODEL = "gpt-6-luna"  # cheapest model: $0.10 in / $0.50 out per 1M tokens
 MAX_MESSAGES = 20  # only the last 20 messages are sent to the API (saves credits)
@@ -77,14 +78,29 @@ def start_conversation(user, use_voice=False):
     if not send_message(client, instructions, history, opening, use_voice=use_voice):
         return  # FRIDAY unavailable: back to the menu without starting
 
+    prompt = "YOU (Enter = speak): " if use_voice else "YOU: "
+    
     while True:
-        message = input("YOU: ").strip()
+        message = input(prompt).strip()
 
         if message.lower() in ("q", "quit"):
             break
 
-        if not message:  # ignore empty input
+        if not message and use_voice:  # voice mode: empty Enter = speak
+            path = microphone.record_audio()  
+            if path is None:
+                continue
+
+            try:
+                message = microphone.transcribe(client, path)
+            except APIError:
+                print("Could not understand the audio.")
+                continue
+            
+            print(f"YOU (voice): {message}")
+        elif not message: # ignore empty input
             continue
+
 
         print("")
 
