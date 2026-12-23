@@ -15,15 +15,16 @@ The app has a menu with three modes:
 |---|---|---|
 | **1 – Vocabulary** | Shows an English word for your level with an example sentence. You type the French translation and earn points. | No |
 | **2 – Chat conversation** | A written conversation with FRIDAY, an AI tutor that adapts to your level and briefly corrects your mistakes. | Yes |
-| **3 – Voice conversation** | Same as mode 2, but FRIDAY also reads her answers aloud. | Yes |
+| **3 – Voice conversation** | Talk to FRIDAY with your microphone, and she answers aloud. You can still type if you prefer. | Yes |
 
 - FRIDAY **remembers previous conversations**. They are saved locally, and only the last 20 messages are sent to the API to keep costs low.
 - If the API is unavailable (no internet, no credit), FRIDAY shows a message and you go back to the menu.
+- In voice mode, press **Enter on an empty line** to start recording, speak, then press **Enter** again to stop. Your speech is transcribed by OpenAI and sent to FRIDAY.
 - Your profile (name, level, score, learned words) is saved locally and reloaded on the next start.
 
 ## Requirements
 
-- **Windows**. The voice uses the built-in Windows voice "Microsoft Zira", and some dependencies only exist on Windows.
+- **Windows** and a **microphone** (for mode 3). The voice uses the built-in Windows voice "Microsoft Zira", and some dependencies only exist on Windows.
 - **Python 3.12**
 - An **OpenAI API key** with credit, for modes 2 and 3. The project uses `gpt-6-luna`, OpenAI's cheapest model.
 
@@ -63,7 +64,7 @@ What do you want to practice?
 
 Type `q` or `quit` inside a mode to go back to the menu.
 
-**Costs:** mode 1 is free. Modes 2 and 3 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. The voice is free and works offline.
+**Costs:** mode 1 is free. Modes 2 and 3 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. FRIDAY's voice is free and works offline. Speech-to-text (`gpt-transcribe`) costs about $0.0045 per minute of recording.
 
 ## Project structure
 
@@ -71,6 +72,7 @@ Type `q` or `quit` inside a mode to go back to the menu.
 main.py             Entry point: profile, main menu
 tutor.py            Conversation with FRIDAY (OpenAI API, history, error handling)
 voice.py            Text-to-speech with a Windows voice (pyttsx3)
+microphone.py       Record from the microphone and transcribe speech to text
 history_storage.py  Save / load the conversation history
 user.py             Create the user profile
 storage.py          Save / load the user profile
@@ -80,11 +82,11 @@ exercise.py         Translation exercise
 data/vocabulary.json  Vocabulary list (A1 and B1 words)
 ```
 
-The files `data/user.json` and `data/history.json` are created automatically on your computer and are not part of the repository.
+The files `data/user.json`, `data/history.json` and `data/recording.wav` are created automatically on your computer and are not part of the repository.
 
 ## Roadmap
 
-- Talk to FRIDAY with your microphone (speech-to-text)
 - Long-term memory: remember your interests and frequent mistakes
 - Role plays (restaurant, job interview, ...)
 - More vocabulary and more flexible answers in the vocabulary mode
+- Graphical user interface (web frontend)
