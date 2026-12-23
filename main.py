@@ -57,9 +57,9 @@ def show_menu():
     while True:
         print("""
 What do you want to practice?
-  - 1 : Vocabulary
-  - 2 : Chat Conversation with FRIDAY
-  - 3 : Voice conversation with FRIDAY
+  - 1 : Chat Conversation with FRIDAY
+  - 2 : Voice conversation with FRIDAY
+  - 3 : Practice Vocabulary
   - q or quit : Quit the program
 """)
         mode = input("> ").strip()
@@ -85,11 +85,11 @@ def main():
     while True:
         choice = show_menu()
         if choice == "1":
-            vocabulary_mode(current_user)
-        elif choice == "2":
             tutor.start_conversation(current_user) # use_voice=False, default parameter
-        elif choice == "3":
+        elif choice == "2":
             tutor.start_conversation(current_user, use_voice=True)
+        elif choice == "3":
+            vocabulary_mode(current_user)
         else:
             print("Goodbye!")
             break

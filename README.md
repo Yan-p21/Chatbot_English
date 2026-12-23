@@ -13,20 +13,21 @@ The app has a menu with three modes:
 
 | Mode | What it does | Needs an OpenAI key? |
 |---|---|---|
-| **1 – Vocabulary** | Shows an English word for your level with an example sentence. You type the French translation and earn points. | No |
-| **2 – Chat conversation** | A written conversation with FRIDAY, an AI tutor that adapts to your level and briefly corrects your mistakes. | Yes |
-| **3 – Voice conversation** | Talk to FRIDAY with your microphone, and she answers aloud. You can still type if you prefer. | Yes |
+| **1 – Chat conversation** | A written conversation with FRIDAY, an AI tutor that adapts to your level and briefly corrects your mistakes. | Yes |
+| **2 – Voice conversation** | Talk to FRIDAY with your microphone, and she answers aloud with a natural voice (Ava). You can still type if you prefer. | Yes |
+| **3 – Vocabulary** | Shows an English word for your level with an example sentence. You type the French translation and earn points. | No |
 
 - FRIDAY **remembers previous conversations**. They are saved locally, and only the last 20 messages are sent to the API to keep costs low.
-- If the API is unavailable (no internet, no credit), FRIDAY shows a message and you go back to the menu.
+- If the API is unavailable, FRIDAY shows a clear message (for example "No internet connection") and you go back to the menu instead of the app crashing.
 - In voice mode, press **Enter on an empty line** to start recording, speak, then press **Enter** again to stop. Your speech is transcribed by OpenAI and sent to FRIDAY.
 - Your profile (name, level, score, learned words) is saved locally and reloaded on the next start.
 
 ## Requirements
 
-- **Windows** and a **microphone** (for mode 3). The voice uses the built-in Windows voice "Microsoft Zira", and some dependencies only exist on Windows.
+- **Windows** and a **microphone** (for mode 2). Some dependencies only exist on Windows.
+- An **internet connection** for modes 1 and 2: FRIDAY's answers and the speech-to-text come from the OpenAI API. Only mode 3 (vocabulary) works offline.
 - **Python 3.12**
-- An **OpenAI API key** with credit, for modes 2 and 3. The project uses `gpt-6-luna`, OpenAI's cheapest model.
+- An **OpenAI API key** with credit, for modes 1 and 2. The project uses `gpt-6-luna`, OpenAI's cheapest model.
 
 ## Installation
 
@@ -56,22 +57,22 @@ On the first start, the app asks for your name, age and English level (A1 to C2)
 
 ```
 What do you want to practice?
-  - 1 : Vocabulary
-  - 2 : Chat Conversation with FRIDAY
-  - 3 : Voice conversation with FRIDAY
+  - 1 : Chat Conversation with FRIDAY
+  - 2 : Voice conversation with FRIDAY
+  - 3 : Practice Vocabulary
   - q or quit : Quit the program
 ```
 
 Type `q` or `quit` inside a mode to go back to the menu.
 
-**Costs:** mode 1 is free. Modes 2 and 3 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. FRIDAY's voice is free and works offline. Speech-to-text (`gpt-transcribe`) costs about $0.0045 per minute of recording.
+**Costs:** mode 3 (vocabulary) is free. Modes 1 and 2 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. FRIDAY's voice is free: she speaks with the Microsoft voice "Ava" through [edge-tts](https://github.com/rany2/edge-tts) (unofficial library, needs internet) and falls back to the built-in Windows voice "Microsoft Zira" if this service is unavailable. Speech-to-text (`gpt-transcribe`) costs about $0.0045 per minute of recording.
 
 ## Project structure
 
 ```
 main.py             Entry point: profile, main menu
 tutor.py            Conversation with FRIDAY (OpenAI API, history, error handling)
-voice.py            Text-to-speech with a Windows voice (pyttsx3)
+voice.py            Text-to-speech: Ava (edge-tts, online), Windows voice as fallback (pyttsx3)
 microphone.py       Record from the microphone and transcribe speech to text
 history_storage.py  Save / load the conversation history
 user.py             Create the user profile
@@ -82,7 +83,7 @@ exercise.py         Translation exercise
 data/vocabulary.json  Vocabulary list (A1 and B1 words)
 ```
 
-The files `data/user.json`, `data/history.json` and `data/recording.wav` are created automatically on your computer and are not part of the repository.
+The files `data/user.json`, `data/history.json`, `data/recording.wav` and `data/speech.mp3` are created automatically on your computer and are not part of the repository.
 
 ## Roadmap
 
