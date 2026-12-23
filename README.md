@@ -18,14 +18,14 @@ The app has a menu with three modes:
 | **3 – Voice conversation** | Talk to FRIDAY with your microphone, and she answers aloud with a natural voice (Ava). You can still type if you prefer. | Yes |
 
 - FRIDAY **remembers previous conversations**. They are saved locally, and only the last 20 messages are sent to the API to keep costs low.
-- If the API is unavailable (no internet, no credit), FRIDAY shows a message and you go back to the menu.
+- If the API is unavailable, FRIDAY shows a clear message (for example "No internet connection") and you go back to the menu instead of the app crashing.
 - In voice mode, press **Enter on an empty line** to start recording, speak, then press **Enter** again to stop. Your speech is transcribed by OpenAI and sent to FRIDAY.
 - Your profile (name, level, score, learned words) is saved locally and reloaded on the next start.
 
 ## Requirements
 
 - **Windows** and a **microphone** (for mode 3). Some dependencies only exist on Windows.
-- An **internet connection** for FRIDAY's natural voice. Without internet, she uses the built-in Windows voice "Microsoft Zira".
+- An **internet connection** for modes 2 and 3: FRIDAY's answers and the speech-to-text come from the OpenAI API. Only mode 1 (vocabulary) works offline.
 - **Python 3.12**
 - An **OpenAI API key** with credit, for modes 2 and 3. The project uses `gpt-6-luna`, OpenAI's cheapest model.
 
@@ -65,7 +65,7 @@ What do you want to practice?
 
 Type `q` or `quit` inside a mode to go back to the menu.
 
-**Costs:** mode 1 is free. Modes 2 and 3 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. FRIDAY's voice is free: she speaks with the Microsoft voice "Ava" through [edge-tts](https://github.com/rany2/edge-tts) (unofficial library, needs internet) and falls back to the offline Windows voice. Speech-to-text (`gpt-transcribe`) costs about $0.0045 per minute of recording.
+**Costs:** mode 1 is free. Modes 2 and 3 use your OpenAI credit, but with `gpt-6-luna` a typical conversation costs less than one cent. FRIDAY's voice is free: she speaks with the Microsoft voice "Ava" through [edge-tts](https://github.com/rany2/edge-tts) (unofficial library, needs internet) and falls back to the built-in Windows voice "Microsoft Zira" if this service is unavailable. Speech-to-text (`gpt-transcribe`) costs about $0.0045 per minute of recording.
 
 ## Project structure
 
