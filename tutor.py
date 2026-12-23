@@ -1,4 +1,4 @@
-from openai import OpenAI, APIError  # APIError: any API failure (no internet, no credit, outage)
+from openai import OpenAI, APIError, APIConnectionError  # APIError: any API failure (no internet, no credit, outage)
 import history_storage
 import voice
 import microphone
@@ -40,6 +40,10 @@ def send_message(client, instructions, history, text, use_voice=False):
 
     try:
         reply = ask_tutor(client, instructions, history)
+    except APIConnectionError:
+        print("No internet connection: FRIDAY can't answer right now. Check your Wi-Fi.")
+        history.pop()  # remove the unanswered message
+        return False
     except APIError:
         print("FRIDAY is not available right now.")
         history.pop()  # remove the unanswered message
@@ -93,6 +97,9 @@ def start_conversation(user, use_voice=False):
 
             try:
                 message = microphone.transcribe(client, path)
+            except APIConnectionError:
+                print("No internet connection: your voice could not be sent. Check your Wi-Fi and try again.")
+                continue
             except APIError:
                 print("Could not understand the audio.")
                 continue
